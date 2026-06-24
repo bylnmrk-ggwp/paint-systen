@@ -1,0 +1,6 @@
+{
+  "name": "Paint System",
+  "description": "A full-stack Paint System with mcars.ph inventory integration, real-time tracking, and SQL-backed job lifecycle management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

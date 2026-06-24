@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: 'Montserrat', sans-serif;
+  --color-brand-dark: #040303;
+  --color-brand-red: #E90100;
+  --color-brand-red-dark: #920D0D;
+  --color-brand-black: #1a1a1a;
+}
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  *, ::after, ::before {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+    box-sizing: border-box;
+  }
+
+  /* ── Dark mode (default) ── */
+  html {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+  body {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  /* ── Light mode ── */
+  html.light {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+  html.light body {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+  /* In light mode, reset all text to dark */
+  html.light * { color: #111827; }
+  /* Preserve colored accents in light mode */
+  html.light .text-brand-red,
+  html.light .text-brand-red * { color: #E90100 !important; }
+  html.light .text-green-400,
+  html.light .text-green-400 * { color: #16a34a !important; }
+  html.light .text-blue-400,
+  html.light .text-blue-400 * { color: #2563eb !important; }
+  html.light .text-yellow-400,
+  html.light .text-yellow-400 * { color: #ca8a04 !important; }
+  html.light .text-red-400,
+  html.light .text-red-400 * { color: #dc2626 !important; }
+  html.light .text-purple-400,
+  html.light .text-purple-400 * { color: #9333ea !important; }
+  html.light .text-white { color: #fff !important; }
+  html.light .text-white\/50 { color: rgba(0,0,0,0.5) !important; }
+  html.light .text-white\/40 { color: rgba(0,0,0,0.4) !important; }
+  html.light .text-white\/30 { color: rgba(0,0,0,0.3) !important; }
+  html.light .text-white\/70 { color: rgba(0,0,0,0.7) !important; }
+  html.light .text-white\/60 { color: rgba(0,0,0,0.6) !important; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background-color: #040303; }
+  ::-webkit-scrollbar-thumb { border-radius: 9999px; background-color: rgba(233,1,0,0.5); }
+  ::-webkit-scrollbar-thumb:hover { background-color: #E90100; }
+  html.light ::-webkit-scrollbar-track { background-color: #f3f4f6; }
+  html.light ::-webkit-scrollbar-thumb { background-color: #d1d5db; }
+  html.light ::-webkit-scrollbar-thumb:hover { background-color: #9ca3af; }
+}
+
+/* ── Sidebar ── */
+aside {
+  border-color: rgba(255,255,255,0.1);
+}
+/* Mobile: always 256px wide, slides in/out via transform */
+@media (max-width: 767px) {
+  aside {
+    width: 256px !important;
+  }
+}
+html.light aside {
+  border-color: #e5e7eb !important;
+}
+/* Force sidebar text dark in light mode */
+html.light aside * { color: #111827 !important; }
+html.light aside .nav-item.active,
+html.light aside .nav-item.active * { color: #fff !important; }
+html.light aside .text-brand-red,
+html.light aside .text-brand-red * { color: #E90100 !important; }
+html.light aside .text-yellow-400 { color: #ca8a04 !important; }
+
+/* ── Main content light mode ── */
+html.light main {
+  background-color: #f3f4f6;
+}
+
+/* ── Nav item ── */
+.nav-item {
+  color: rgba(255,255,255,0.5);
+  transition: all 0.15s;
+}
+.nav-item:hover { background-color: rgba(255,255,255,0.06); color: #fff; }
+.nav-item.active { background-color: #E90100 !important; color: #fff !important; }
+.nav-item.active * { color: #fff !important; }
+/* badge inside active nav item */
+.nav-item.active span.bg-white\/20 { background-color: rgba(255,255,255,0.25) !important; }
+html.light .nav-item { color: #4b5563; }
+html.light .nav-item:hover { background-color: rgba(0,0,0,0.04); color: #111827; }
+html.light .nav-item.active { background-color: #E90100 !important; color: #fff !important; }
+html.light .nav-item.active * { color: #fff !important; }
+/* badge color in light mode non-active */
+html.light .nav-item:not(.active) .text-brand-red { color: #E90100 !important; }
+
+/* ── Glass card ── */
+.glass-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  background-color: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+}
+html.light .glass-card {
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ── Modal card ── */
+.modal-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  background-color: #0f0f1a;
+}
+html.light .modal-card {
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+}
+html.light .modal-card * { color: #111827; }
+html.light .modal-card .text-white\/50 { color: rgba(0,0,0,0.5) !important; }
+html.light .modal-card .text-brand-red { color: #E90100 !important; }
+
+/* ── Primary button ── */
+.btn-primary {
+  border-radius: 0.5rem;
+  background-color: #E90100;
+  padding: 0.5rem 1.5rem;
+  font-weight: 700;
+  color: #fff !important;
+  transition: all 0.15s;
+}
+.btn-primary:hover { background-color: #920D0D; }
+.btn-primary:active { scale: 0.95; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary * { color: #fff !important; }
+
+/* ── Inputs ── */
+input, textarea, select {
+  border-color: rgba(255,255,255,0.1);
+  background-color: rgba(255,255,255,0.05);
+  color: #fff;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+}
+input:focus, textarea:focus { outline: none; border-color: #E90100; }
+input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.35); }
+html.light input, html.light textarea, html.light select {
+  border-color: #d1d5db;
+  background-color: #ffffff;
+  color: #111827 !important;
+}
+html.light input::placeholder, html.light textarea::placeholder { color: #9ca3af; }
+
+/* ── Light mode background overrides ── */
+html.light .bg-white\/5 { background-color: #f3f4f6 !important; }
+html.light .bg-white\/10 { background-color: #e5e7eb !important; }
+html.light .bg-white\/20 { background-color: #d1d5db !important; }
+html.light .border-white\/10 { border-color: #e5e7eb !important; }
+html.light .border-white\/5 { border-color: #f3f4f6 !important; }
+html.light .divide-white\/5 > * + * { border-color: #e5e7eb !important; }
+/* filter pills in light mode */
+html.light .text-white\/50 { color: rgba(0,0,0,0.45) !important; }
+html.light .hover\:text-white:hover { color: #111827 !important; }
+html.light .hover\:border-white\/30:hover { border-color: #9ca3af !important; }
+html.light .bg-white\/15 { background-color: rgba(0,0,0,0.08) !important; }
+html.light .border-white\/30 { border-color: #9ca3af !important; }
+/* divider in filter row */
+html.light .bg-white\/10 { background-color: #e5e7eb !important; }
+
+/* ── Tables in light mode ── */
+html.light table { background-color: #fff; }
+html.light table thead tr { background-color: #f8fafc; border-color: #e5e7eb; }
+html.light table thead th { color: #374151 !important; }
+html.light table tbody td { color: #111827 !important; }
+html.light table tbody tr:hover { background-color: #f1f5f9; }
+html.light .bg-brand-dark { background-color: #f8fafc !important; }
+
+/* ── Status badge colors preserved in both modes ── */
+.bg-blue-400\/20 { background-color: rgba(96,165,250,0.2); }
+.bg-yellow-400\/20 { background-color: rgba(250,204,21,0.2); }
+.bg-green-400\/20 { background-color: rgba(74,222,128,0.2); }
+.bg-red-400\/20 { background-color: rgba(248,113,113,0.2); }
+
+/* ── Data table ── */
+.data-table thead tr { background: rgba(255,255,255,0.03); }
+.data-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+html.light .data-table thead tr { background: #f8fafc; }
+html.light .data-table tbody tr:hover { background: #f1f5f9; }
+
+/* ── Force white icons inside colored badge spans ── */
+html.light .badge-white-icon svg,
+html.light .badge-white-icon * {
+  color: #fff !important;
+}
+.bg-brand-red { background-color: #E90100; }
+.bg-brand-red * { color: #fff !important; }
+html.light .bg-brand-red * { color: #fff !important; }
+
+/* ── Force sidebar bg in light mode (overrides Tailwind bg-brand-dark) ── */
+html.light aside {
+  background-color: #ffffff !important;
+}
+
+/* ── Table sticky headers in light mode ── */
+html.light thead tr.bg-brand-dark,
+html.light tr.bg-brand-dark {
+  background-color: #f8fafc !important;
+}
+html.light tr.bg-brand-dark th {
+  color: #374151 !important;
+}
